@@ -1,0 +1,150 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #f1f5f9;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    background: #131c31;
+    border: 1px solid #26324d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.auth-visual {
+    width: 300px;
+    padding: 16px;
+    background: #0d1526;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-image {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.auth-form-section {
+    flex: 1;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-tag {
+    color: #e5b94c;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-header {
+    margin-bottom: 24px;
+}
+
+.auth-header h1 {
+    font-size: 26px;
+    margin: 6px 0;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #f1f5f9;
+    background: #0b1120;
+    border: 1px solid #26324d;
+    border-radius: 6px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #e5b94c;
+}
+
+.btn-primary {
+    margin-top: 4px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0b1120;
+    background: #e5b94c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #f0ca69;
+}
+
+.auth-footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #e5b94c;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .auth-card {
+        flex-direction: column;
+        max-width: 400px;
+    }
+
+    .auth-visual {
+        width: 100%;
+    }
+
+    .auth-image {
+        max-width: 200px;
+    }
+}
