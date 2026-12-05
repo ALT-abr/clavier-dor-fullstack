@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/bootstrap.php';
+
+// récupère le paramètre de page et l'ID de l'élément à afficher
+$page = $_GET['p'] ?? (isLoggedIn() ? 'home' : 'connexion');
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
+
+match ($page) {
+    'home'        => render('accueil'),
+    'connexion'   => render('auth/connexion'),
+    'inscription' => render('auth/inscription'),
+    'historique'  => render('historique'),
+    'profil'      => render('profil'),
+    default       => http_response_code(404),
+};
