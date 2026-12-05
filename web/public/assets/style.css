@@ -313,3 +313,252 @@ body {
 .btn-logout:hover {
     background: #3d1d26;
 }
+
+/* ================= PAGE SCORES (PODIUM + TABLEAU) ================= */
+.scores-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.scores-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.scores-kicker {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.scores-header h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #f1f5f9;
+    line-height: 1.1;
+}
+
+.btn-export-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #e5b94c;
+    background: rgba(229, 185, 76, 0.06);
+    border: 1px solid rgba(229, 185, 76, 0.45);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.btn-export-pdf svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-export-pdf:hover {
+    background: rgba(229, 185, 76, 0.15);
+    border-color: #e5b94c;
+    transform: translateY(-2px);
+}
+
+/* 3 cartes podium (Top 3) */
+.podium-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: end;
+}
+
+.podium-card {
+    padding: 20px;
+    border-radius: 12px;
+    background: #131c31;
+    border: 1px solid #26324d;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.podium-card:hover {
+    transform: translateY(-4px);
+}
+
+/* #2 à gauche, #1 au centre mis en valeur, #3 à droite */
+.podium-rank-1 {
+    order: 2;
+    padding: 24px 20px;
+    background: linear-gradient(180deg, rgba(229, 185, 76, 0.16) 0%, #131c31 100%);
+    border-color: rgba(229, 185, 76, 0.6);
+}
+
+.podium-rank-2 {
+    order: 1;
+    border-color: rgba(203, 213, 225, 0.35);
+}
+
+.podium-rank-3 {
+    order: 3;
+    border-color: rgba(217, 119, 6, 0.4);
+}
+
+.podium-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.podium-rank {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.podium-rank-1 .podium-rank { color: #e5b94c; }
+.podium-rank-2 .podium-rank { color: #e2e8f0; }
+.podium-rank-3 .podium-rank { color: #f59e0b; }
+
+.podium-stage {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.podium-rank-1 .podium-stage {
+    color: #e5b94c;
+    background: rgba(229, 185, 76, 0.15);
+}
+
+.podium-player {
+    font-size: 20px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.podium-bottom {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.podium-score {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 24px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.podium-rank-1 .podium-score {
+    color: #e5b94c;
+}
+
+.podium-date {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Tableau des scores */
+.scores-table-card {
+    background: #10182b;
+    border: 1px solid #26324d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.scores-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.scores-table th {
+    text-align: left;
+    padding: 15px 22px;
+    font-size: 13px;
+    font-weight: normal;
+    color: #94a3b8;
+    border-bottom: 1px solid #26324d;
+}
+
+.scores-table td {
+    padding: 17px 22px;
+    border-bottom: 1px solid rgba(38, 50, 77, 0.65);
+}
+
+.scores-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.scores-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.scores-table tbody tr.is-current-user {
+    background: rgba(229, 185, 76, 0.12);
+}
+
+.scores-table tbody tr.is-current-user:hover {
+    background: rgba(229, 185, 76, 0.17);
+}
+
+.scores-table .col-rank {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: bold;
+    color: #e5b94c;
+    width: 80px;
+}
+
+.scores-table .col-player {
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.scores-table .col-stage,
+.scores-table .col-date {
+    color: #cbd5e1;
+}
+
+.scores-table .col-score {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.scores-note {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+@media (max-width: 720px) {
+    .podium-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .podium-rank-1,
+    .podium-rank-2,
+    .podium-rank-3 {
+        order: initial;
+    }
+}

@@ -15,6 +15,7 @@ $currentPage = $_GET['p'] ?? 'home';
 
         <nav class="navbar-links">
             <a href="index.php?p=home" class="<?= $currentPage === 'home' ? 'active' : '' ?>">Accueil</a>
+            <a href="index.php?p=scores" class="<?= $currentPage === 'scores' ? 'active' : '' ?>">Scores</a>
             <a href="index.php?p=historique" class="<?= $currentPage === 'historique' ? 'active' : '' ?>">Historique</a>
             <a href="index.php?p=profil" class="<?= in_array($currentPage, ['profil', 'edit'], true) ? 'active' : '' ?>">Profil</a>
         </nav>
