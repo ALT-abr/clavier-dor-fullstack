@@ -9,12 +9,15 @@ $page = $_GET['p'] ?? (isLoggedIn() ? 'home' : 'connexion');
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
 
 match ($page) {
-    'home'        => render('accueil'),
-    'connexion'   => render('auth/connexion', [], false),
-    'inscription' => render('auth/inscription', [], false),
-    'historique'  => render('historique'),
-    'scores'      => render('scores'),
-    'profil'      => render('profil/index'),
-    'edit' => render('profil/edit'),
-    default       => http_response_code(404),
+    'home'            => render('accueil'),
+    'connexion'       => render('auth/connexion', [], false),
+    'inscription'     => render('auth/inscription', [], false),
+    'nouvelle-partie' => render('partie/nouvelle'),
+    'partie'          => render('partie/jouer'),
+    'historique'      => render('historique'),
+    'scores'          => render('scores'),
+    'export-pdf'      => render('pdf-scores', [], false),
+    'profil'          => render('profil/index'),
+    'edit'            => render('profil/edit'),
+    default           => http_response_code(404),
 };

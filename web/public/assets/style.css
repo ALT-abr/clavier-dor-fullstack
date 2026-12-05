@@ -969,6 +969,294 @@ body {
     }
 }
 
+/* ================= PAGE PRÉPARATION DE LA PARTIE ================= */
+.setup-page {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.setup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.setup-header h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.setup-subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.btn-back-qg {
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #cbd5e1;
+    background: #131c31;
+    border: 1px solid #26324d;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-back-qg:hover {
+    color: #e5b94c;
+    border-color: #e5b94c;
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* Section 1 : Identité du joueur (carte avec bouton lancer intégré) */
+.setup-identity-card {
+    padding: 24px;
+    background: #10182b;
+    border: 1px solid #26324d;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    /* gap: 20px; */
+}
+
+.setup-section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.setup-hint {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.avatar-picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.avatar-choice {
+    position: relative;
+    cursor: pointer;
+}
+
+.avatar-choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.avatar-icon {
+    height: 46px;
+    border-radius: 8px;
+    background: #0b1120;
+    border: 1px solid #26324d;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.avatar-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.avatar-choice:hover .avatar-icon {
+    color: #f1f5f9;
+    border-color: #3b4f78;
+}
+
+.avatar-choice:has(input:checked) .avatar-icon {
+    color: #e5b94c;
+    background: rgba(229, 185, 76, 0.12);
+    border-color: #e5b94c;
+}
+
+.mode-picker {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.mode-choice {
+    position: relative;
+    padding: 11px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #94a3b8;
+    background: #0b1120;
+    border: 1px solid #26324d;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.mode-choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-choice:has(input:checked) {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border-color: #38bdf8;
+}
+
+.btn-launch {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 16px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* Section 2 : Rôles & Jokers (PAS une carte, sans bordure) */
+.setup-roles-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 4px 0;
+    background: transparent;
+    border: none;
+}
+
+.setup-roles-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.setup-roles-note {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #e5b94c;
+}
+
+.setup-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.role-card {
+    position: relative;
+    padding: 18px;
+    background: #131c31;
+    border: 1px solid #26324d;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.role-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.role-card:hover {
+    transform: translateY(-2px);
+    border-color: #3b4f78;
+}
+
+.role-card:has(input:checked) {
+    background: linear-gradient(180deg, rgba(229, 185, 76, 0.12) 0%, #131c31 100%);
+    border-color: #e5b94c;
+}
+
+.role-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.role-card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #0b1120;
+    color: #e5b94c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.role-card-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.role-card h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.role-card-sub {
+    display: block;
+    margin-top: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #38bdf8;
+    letter-spacing: 0.6px;
+}
+
+.role-card-passive {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    flex: 1;
+}
+
+.role-card-joker {
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #f5d0d6;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    border-radius: 8px;
+}
+
+.role-card-joker strong {
+    color: #fca5a5;
+}
+
+@media (max-width: 1050px) {
+    .setup-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 720px) {
     .home-hero {
         flex-direction: column;
@@ -979,7 +1267,8 @@ body {
         width: 100%;
     }
 
-    .parcours-grid {
+    .parcours-grid,
+    .setup-roles-grid {
         grid-template-columns: 1fr;
     }
 
