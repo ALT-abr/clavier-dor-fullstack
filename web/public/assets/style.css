@@ -716,7 +716,273 @@ body {
     text-decoration: underline;
 }
 
+/* ================= PAGE ACCUEIL ================= */
+.home-page {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
+
+.home-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 32px;
+    background: #10182b;
+    border: 1px solid #26324d;
+    border-radius: 14px;
+}
+
+.home-hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.home-hero h1 {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #f1f5f9;
+}
+
+.text-gold {
+    color: #e5b94c;
+}
+
+.home-lead {
+    max-width: 500px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #94a3b8;
+}
+
+.home-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border: 1px solid #26324d;
+    border-radius: 8px;
+}
+
+.home-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.home-actions .btn-primary {
+    margin-top: 0;
+    border-color: #e5b94c;
+}
+
+.home-stats {
+    width: 340px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.home-stat-box {
+    padding: 16px 18px;
+    background: #0b1120;
+    border: 1px solid #26324d;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-stat-wide {
+    grid-column: span 2;
+}
+
+.home-stat-label {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+}
+
+.home-stat-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 26px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.value-green {
+    color: #34d399;
+}
+
+/* Section 2 : Parcours de Compétition */
+.parcours-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.parcours-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.parcours-header h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.parcours-count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: #38bdf8;
+}
+
+.parcours-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.parcours-card {
+    padding: 18px;
+    background: #131c31;
+    border: 1px solid #26324d;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.parcours-card:hover {
+    transform: translateY(-4px);
+}
+
+.parcours-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    color: #38bdf8;
+}
+
+.parcours-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parcours-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.parcours-card h3 {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.35;
+    color: #f1f5f9;
+}
+
+.parcours-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #94a3b8;
+    flex: 1;
+}
+
+.parcours-meta {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(38, 50, 77, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Carte Boss */
+.parcours-boss {
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, #131c31 100%);
+    border-color: rgba(239, 68, 68, 0.42);
+}
+
+.parcours-boss .parcours-tag {
+    color: #fca5a5;
+}
+
+.parcours-boss .parcours-icon {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+}
+
+/* Carte Boss Final / Clavier d'Or */
+.parcours-finale {
+    background: linear-gradient(180deg, rgba(229, 185, 76, 0.16) 0%, #131c31 100%);
+    border-color: rgba(229, 185, 76, 0.55);
+}
+
+.parcours-finale .parcours-tag {
+    color: #e5b94c;
+}
+
+.parcours-finale .parcours-icon {
+    background: rgba(229, 185, 76, 0.16);
+    color: #e5b94c;
+}
+
+@media (max-width: 1050px) {
+    .parcours-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 720px) {
+    .home-hero {
+        flex-direction: column;
+        padding: 24px;
+    }
+
+    .home-stats {
+        width: 100%;
+    }
+
+    .parcours-grid {
+        grid-template-columns: 1fr;
+    }
+
     .podium-grid {
         grid-template-columns: 1fr;
     }
