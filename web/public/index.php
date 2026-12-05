@@ -13,6 +13,7 @@ match ($page) {
     'connexion'   => render('auth/connexion'),
     'inscription' => render('auth/inscription'),
     'historique'  => render('historique'),
-    'profil'      => render('profil'),
+    'profil'      => render('profil/index'),
+    'edit' => render('profil/edit'),
     default       => http_response_code(404),
 };
