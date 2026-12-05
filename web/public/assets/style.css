@@ -15,39 +15,24 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 24px;
 }
 
-.auth-card {
+.auth-layout {
     width: 100%;
-    max-width: 760px;
-    display: flex;
-    background: #131c31;
-    border: 1px solid #26324d;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.auth-visual {
-    width: 300px;
-    padding: 16px;
-    background: #0d1526;
+    max-width: 720px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 48px;
 }
 
 .auth-image {
-    width: 100%;
-    border-radius: 8px;
+    width: 280px;
+    border-radius: 10px;
 }
 
 .auth-form-section {
     flex: 1;
-    padding: 36px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
 }
 
 .brand-tag {
@@ -63,13 +48,10 @@ body {
 }
 
 .auth-header h1 {
-    font-size: 26px;
-    margin: 6px 0;
-}
-
-.auth-header p {
-    font-size: 14px;
-    color: #94a3b8;
+    font-size: 20px;
+    font-weight: normal;
+    color: #cbd5e1;
+    margin-top: 8px;
 }
 
 .auth-form {
@@ -92,7 +74,7 @@ body {
     padding: 10px 12px;
     font-size: 14px;
     color: #f1f5f9;
-    background: #0b1120;
+    background: #131c31;
     border: 1px solid #26324d;
     border-radius: 6px;
 }
@@ -134,17 +116,50 @@ body {
     text-decoration: underline;
 }
 
+/* Couleurs spécifiques pour la page d'inscription */
+.auth-register {
+    background: #09131c;
+}
+
+.auth-register .brand-tag,
+.auth-register .auth-footer a {
+    color: #38bdf8;
+}
+
+.auth-register .form-group input {
+    background: #102030;
+    border-color: #1e3a52;
+}
+
+.auth-register .form-group input:focus {
+    border-color: #38bdf8;
+}
+
+.auth-register .btn-primary {
+    background: #38bdf8;
+    color: #09131c;
+}
+
+.auth-register .btn-primary:hover {
+    background: #67cdf9;
+}
+
 @media (max-width: 700px) {
-    .auth-card {
+    .auth-layout {
         flex-direction: column;
-        max-width: 400px;
+        gap: 28px;
+        max-width: 360px;
     }
 
-    .auth-visual {
-        width: 100%;
+    .auth-register .auth-layout {
+        flex-direction: column-reverse;
     }
 
     .auth-image {
-        max-width: 200px;
+        width: 200px;
+    }
+
+    .auth-form-section {
+        width: 100%;
     }
 }

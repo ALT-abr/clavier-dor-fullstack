@@ -4,26 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion — Clavier d'Or</title>
-    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="auth-page">
-    <main class="auth-card">
-        <div class="auth-visual">
-            <img
-                src="/assets/images/image-connexion.png"
-                alt="Clavier d'Or - Boss Final"
-                class="auth-image"
-            >
-        </div>
+    <main class="auth-layout">
+        <img
+            src="assets/images/image-connexion.png"
+            alt="Clavier d'Or - Boss Final"
+            class="auth-image"
+        >
 
         <section class="auth-form-section">
             <header class="auth-header">
                 <span class="brand-tag">Clavier d'Or</span>
-                <h1>Connexion</h1>
-                <p>Connectez-vous pour reprendre la quête.</p>
+                <h1>Connectez-vous pour reprendre la quête.</h1>
             </header>
 
-            <form action="/connexion" method="POST" class="auth-form">
+            <form action="index.php?p=connexion" method="POST" class="auth-form">
                 <div class="form-group">
                     <label for="email">Adresse e-mail</label>
                     <input
@@ -52,7 +49,7 @@
             </form>
 
             <p class="auth-footer">
-                Pas encore de compte ? <a href="/inscription">S'inscrire</a>
+                Pas encore de compte ? <a href="index.php?p=inscription">S'inscrire</a>
             </p>
         </section>
     </main>
