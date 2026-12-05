@@ -27,8 +27,8 @@ function asset(string $path): string
     return '/assets/' . ltrim($path, '/');
 }
 
-// Charge une vue depuis src/Views/ avec des données optionnelles.
-function render(string $view, array $data = []): void
+// Charge une vue depuis src/Views/ (dans layout.php par défaut).
+function render(string $view, array $data = [], bool $useLayout = true): void
 {
     $viewFile = VIEWS_PATH . '/' . ltrim($view, '/') . '.php';
 
@@ -39,5 +39,15 @@ function render(string $view, array $data = []): void
     }
 
     extract($data, EXTR_SKIP);
+
+    if (!$useLayout) {
+        require $viewFile;
+        return;
+    }
+
+    ob_start();
     require $viewFile;
+    $content = ob_get_clean();
+
+    require VIEWS_PATH . '/layout.php';
 }

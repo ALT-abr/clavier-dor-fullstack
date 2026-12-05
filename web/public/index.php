@@ -10,8 +10,8 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
 
 match ($page) {
     'home'        => render('accueil'),
-    'connexion'   => render('auth/connexion'),
-    'inscription' => render('auth/inscription'),
+    'connexion'   => render('auth/connexion', [], false),
+    'inscription' => render('auth/inscription', [], false),
     'historique'  => render('historique'),
     'profil'      => render('profil/index'),
     'edit' => render('profil/edit'),
