@@ -551,6 +551,171 @@ body {
     color: #94a3b8;
 }
 
+/* ================= PAGE HISTORIQUE ================= */
+.history-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.history-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.history-header h1 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #f1f5f9;
+    line-height: 1.15;
+}
+
+.history-subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.btn-new-game {
+    display: inline-block;
+    text-decoration: none;
+    padding: 11px 18px;
+    font-size: 14px;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+}
+
+.history-card {
+    padding: 20px;
+    background: #131c31;
+    border: 1px solid #26324d;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-3px);
+    border-color: #36476d;
+}
+
+.history-card.is-victory {
+    border-color: rgba(229, 185, 76, 0.45);
+}
+
+.history-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.history-player {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.history-role {
+    margin-top: 3px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.status-pill {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.status-progress {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.status-gold {
+    color: #e5b94c;
+    background: rgba(229, 185, 76, 0.14);
+    border: 1px solid rgba(229, 185, 76, 0.4);
+}
+
+.status-ended {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.32);
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 14px 10px;
+    background: #0b1120;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.history-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-stat-label {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.history-stat-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.value-gold { color: #e5b94c; }
+.value-cyan { color: #38bdf8; }
+.value-accent { color: #f472b6; }
+
+.history-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.history-date {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.history-resume {
+    font-size: 13px;
+    font-weight: bold;
+    color: #e5b94c;
+    text-decoration: none;
+}
+
+.history-resume:hover {
+    text-decoration: underline;
+}
+
 @media (max-width: 720px) {
     .podium-grid {
         grid-template-columns: 1fr;
