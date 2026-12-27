@@ -2,9 +2,9 @@
 $title = "Épreuve Quiz — Clavier d'Or";
 
 // Données d'exemple pour l'interface
-$passifTexte = '+25% de points bonus sur les questions POO, MVC et Architecture.';
-$jokerNom = 'FILTRE 50/50';
-$jokerCharges = 2;
+$roleNom = 'Cyber-Architecte';
+$jokerNom = 'JOKER 50/50';
+$jokerCharges = 1;
 
 $score = 240;
 $pv = 3;
@@ -79,9 +79,9 @@ $question = [
         </form>
 
         <footer class="quiz-bottom-bar">
-            <p class="quiz-passive">
-                <strong class="quiz-passive-label">PASSIF :</strong>
-                <span><?= e($passifTexte) ?></span>
+            <p class="quiz-role">
+                <strong class="quiz-role-label">RÔLE :</strong>
+                <span><?= e($roleNom) ?></span>
             </p>
 
             <form action="index.php?p=partie" method="POST">

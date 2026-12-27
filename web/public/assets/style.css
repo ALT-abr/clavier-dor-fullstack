@@ -1008,11 +1008,6 @@ body {
     color: #38bdf8;
 }
 
-.setup-hint {
-    font-size: 12px;
-    color: #64748b;
-}
-
 .avatar-picker {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -1056,38 +1051,6 @@ body {
     color: #e5b94c;
     background: rgba(229, 185, 76, 0.12);
     border-color: #e5b94c;
-}
-
-.mode-picker {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.mode-choice {
-    position: relative;
-    padding: 11px 10px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    color: #94a3b8;
-    background: #0b1120;
-    border: 1px solid #26324d;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-}
-
-.mode-choice input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.mode-choice:has(input:checked) {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border-color: #38bdf8;
 }
 
 .btn-launch {
@@ -1192,21 +1155,11 @@ body {
     letter-spacing: 0.6px;
 }
 
-.role-card-passive {
+.role-card-desc {
     font-size: 13px;
     line-height: 1.5;
     color: #cbd5e1;
     flex: 1;
-}
-
-.role-card-joker {
-    font-size: 12px;
-    line-height: 1.45;
-    color: #f5d0d6;
-}
-
-.role-card-joker strong {
-    color: #fca5a5;
 }
 
 /* ================= PAGE QUESTION / QUIZ (JOUER) ================= */
@@ -1419,12 +1372,12 @@ body {
     flex-wrap: wrap;
 }
 
-.quiz-passive {
+.quiz-role {
     font-size: 14px;
     color: #cbd5e1;
 }
 
-.quiz-passive-label {
+.quiz-role-label {
     color: #e5b94c;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     margin-right: 6px;

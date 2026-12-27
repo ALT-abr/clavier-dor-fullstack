@@ -15,37 +15,29 @@ $roles = [
     [
         'id' => 'cyber-architecte',
         'nom' => 'Cyber-Architecte',
-        'sous_titre' => 'STRATÈGE POO & MVC',
-        'passif' => '+25% de points bonus sur les questions POO, MVC et Architecture.',
-        'joker_titre' => 'Joker Filtre 50/50',
-        'joker_desc' => 'Élimine immédiatement 2 mauvaises réponses sur la question actuelle.',
+        'sous_titre' => 'POO & MVC',
+        'description' => 'Spécialiste de la structure du code, des modèles objet et de l’architecture.',
         'icone' => 'arch',
     ],
     [
         'id' => 'speed-coder',
         'nom' => 'Speed-Coder',
-        'sous_titre' => 'MAÎTRE DU CHRONO',
-        'passif' => '+45 pts de bonus vitesse si tu réponds avec plus de 12s restantes.',
-        'joker_titre' => 'Joker Freeze Chrono',
-        'joker_desc' => 'Gèle totalement le chronomètre sur la question en cours.',
+        'sous_titre' => 'ALGORITHMIQUE',
+        'description' => 'Adepte de la logique rapide et de la résolution efficace des problèmes.',
         'icone' => 'bolt',
     ],
     [
         'id' => 'bug-hunter',
         'nom' => 'Bug-Hunter',
-        'sous_titre' => 'DÉTECTIVE DU CODE',
-        'passif' => 'Bouclier Anti-Bug : absorbe 1 erreur par étape sans perdre de PV.',
-        'joker_titre' => 'Joker Scan Indice',
-        'joker_desc' => 'Analyse la question et affiche un indice technique précis.',
+        'sous_titre' => 'DEBUG & SÉCURITÉ',
+        'description' => 'Expert dans la détection d’erreurs, de failles et de pièges de code.',
         'icone' => 'shield',
     ],
     [
         'id' => 'fullstack-master',
         'nom' => 'Fullstack Master',
-        'sous_titre' => 'POLYVALENT ULTIME',
-        'passif' => 'Endurance renforcée : démarre avec 4 PV max au lieu de 3 PV.',
-        'joker_titre' => 'Joker Bypass Tactique',
-        'joker_desc' => 'Valide et passe une question difficile tout en conservant ton combo.',
+        'sous_titre' => 'WEB & MOBILE',
+        'description' => 'Développeur polyvalent à l’aise sur le front, le back et les bases de données.',
         'icone' => 'flame',
     ],
 ];
@@ -72,7 +64,6 @@ $roles = [
                     placeholder="Ex : CyberDev"
                     required
                 >
-                <span class="setup-hint">Ce nom apparaîtra sur le tableau des scores et dans l'export PDF.</span>
             </div>
 
             <div class="form-group">
@@ -101,31 +92,16 @@ $roles = [
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Mode d'attribution du rôle</label>
-                <div class="mode-picker">
-                    <label class="mode-choice">
-                        <input type="radio" name="role_mode" value="manual" checked>
-                        <span>Choisir mon rôle</span>
-                    </label>
-
-                    <label class="mode-choice">
-                        <input type="radio" name="role_mode" value="random">
-                        <span>Attribution aléatoire</span>
-                    </label>
-                </div>
-            </div>
-
             <button type="submit" class="btn-primary btn-launch">
                 Lancer l'épreuve du Clavier d'Or
             </button>
         </section>
 
-        <!-- Section 2 : Rôles & Jokers (pas de carte globale, sans bordure) -->
+        <!-- Section 2 : Choix du rôle -->
         <section class="setup-roles-section">
             <div class="setup-roles-header">
-                <h2 class="setup-section-title">Rôle &amp; Joker de Combat</h2>
-                <span class="setup-roles-note">Chaque rôle possède un passif + 2 charges de Joker</span>
+                <h2 class="setup-section-title">Rôle du Joueur</h2>
+                <span class="setup-roles-note">1 Joker 50/50 inclus par partie</span>
             </div>
 
             <div class="setup-roles-grid">
@@ -152,11 +128,7 @@ $roles = [
                             </div>
                         </div>
 
-                        <p class="role-card-passive"><?= e($role['passif']) ?></p>
-
-                        <div class="role-card-joker">
-                            <strong><?= e($role['joker_titre']) ?> :</strong> <?= e($role['joker_desc']) ?>
-                        </div>
+                        <p class="role-card-desc"><?= e($role['description']) ?></p>
                     </label>
                 <?php endforeach; ?>
             </div>
