@@ -605,10 +605,6 @@ body {
     border-color: #36476d;
 }
 
-.history-card.is-victory {
-    border-color: rgba(229, 185, 76, 0.45);
-}
-
 .history-card-top {
     display: flex;
     align-items: flex-start;
@@ -628,37 +624,25 @@ body {
     color: #94a3b8;
 }
 
-.status-pill {
-    padding: 4px 10px;
-    font-size: 11px;
+.history-status {
+    font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-radius: 999px;
     white-space: nowrap;
 }
 
 .status-progress {
     color: #38bdf8;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-}
-
-.status-gold {
-    color: #e5b94c;
-    background: rgba(229, 185, 76, 0.14);
-    border: 1px solid rgba(229, 185, 76, 0.4);
 }
 
 .status-ended {
     color: #fca5a5;
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.32);
 }
 
 .history-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     padding: 14px 10px;
     background: #0b1120;
@@ -685,7 +669,16 @@ body {
 
 .value-gold { color: #e5b94c; }
 .value-cyan { color: #38bdf8; }
-.value-accent { color: #f472b6; }
+
+.history-empty {
+    padding: 32px;
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+    background: #131c31;
+    border: 1px solid #26324d;
+    border-radius: 12px;
+}
 
 .history-card-footer {
     display: flex;
