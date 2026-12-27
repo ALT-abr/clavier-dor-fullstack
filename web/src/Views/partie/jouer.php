@@ -13,9 +13,6 @@ $pvMax = 3;
 $categorie = 'CSS3';
 $questionNum = 2;
 $questionTotal = 4;
-$tempsRestant = 22;
-$tempsMax = 30;
-$tempsPourcent = (int) round(($tempsRestant / $tempsMax) * 100);
 
 $question = [
     'texte' => 'En CSS Grid, que produit la déclaration ci-dessous ?',
@@ -29,39 +26,24 @@ $question = [
 ];
 ?>
 <main class="quiz-page">
-    <!-- Barre HUD discrète de la partie -->
-    <header class="quiz-hud">
-        <div class="quiz-hud-right">
-            <span class="quiz-hud-pv" title="Points de vie">
-                <?= str_repeat('♥', $pv) . str_repeat('♡', max(0, $pvMax - $pv)) ?>
-            </span>
-            <span class="quiz-hud-score"><?= number_format($score, 0, ',', ' ') ?> pts</span>
-            <form action="index.php?p=historique" method="POST">
-                <button type="submit" class="quiz-save-btn">Enregistrer et quitter</button>
-            </form>
-        </div>
-    </header>
-
-    <!-- Zone principale de la question (identique à la maquette, adaptée à notre style) -->
+    <!-- Zone principale de la question -->
     <section class="quiz-board">
-        <div class="quiz-meta-bar">
+        <header class="quiz-meta-bar">
             <div class="quiz-meta-left">
                 <span class="quiz-category-badge"><?= e($categorie) ?></span>
                 <span class="quiz-counter">Question <?= $questionNum ?> / <?= $questionTotal ?></span>
             </div>
 
-            <div class="quiz-timer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="13" r="8" />
-                    <path d="M12 9v4l2 2" />
-                    <path d="M9 2h6" />
-                </svg>
-                <div class="quiz-timer-track" aria-label="Temps restant">
-                    <div class="quiz-timer-fill" style="width: <?= $tempsPourcent ?>%;"></div>
-                </div>
-                <span class="quiz-timer-value"><?= $tempsRestant ?>s</span>
+            <div class="quiz-hud-right">
+                <span class="quiz-hud-pv" title="Points de vie">
+                    <?= str_repeat('♥', $pv) . str_repeat('♡', max(0, $pvMax - $pv)) ?>
+                </span>
+                <span class="quiz-hud-score"><?= number_format($score, 0, ',', ' ') ?> pts</span>
+                <form action="index.php?p=historique" method="POST">
+                    <button type="submit" class="quiz-save-btn">Enregistrer et quitter</button>
+                </form>
             </div>
-        </div>
+        </header>
 
         <h1 class="quiz-title"><?= e($question['texte']) ?></h1>
 
