@@ -41,42 +41,45 @@ $parties = [
     <?php if (empty($parties)): ?>
         <p class="history-empty">Aucune partie enregistrée pour le moment.</p>
     <?php else: ?>
-        <section class="history-grid">
-            <?php foreach ($parties as $partie): ?>
-                <article class="history-card">
-                    <div class="history-card-top">
-                        <div>
-                            <h2 class="history-player"><?= e($partie['joueur']) ?></h2>
-                            <p class="history-role"><?= e($partie['role']) ?></p>
-                        </div>
-
-                        <?php if ($partie['statut'] === 'en_cours'): ?>
-                            <span class="history-status status-progress">En cours</span>
-                        <?php else: ?>
-                            <span class="history-status status-ended">Terminée</span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="history-stats">
-                        <div class="history-stat">
-                            <span class="history-stat-label">Score</span>
-                            <span class="history-stat-value value-gold"><?= number_format((int) $partie['score'], 0, ',', ' ') ?></span>
-                        </div>
-                        <div class="history-stat">
-                            <span class="history-stat-label">Étape</span>
-                            <span class="history-stat-value value-cyan"><?= e($partie['etape']) ?></span>
-                        </div>
-                    </div>
-
-                    <div class="history-card-footer">
-                        <span class="history-date"><?= e($partie['date']) ?></span>
-
-                        <?php if ($partie['statut'] === 'en_cours'): ?>
-                            <a href="index.php?p=partie&id=<?= (int) $partie['id'] ?>" class="history-resume">Reprendre</a>
-                        <?php endif; ?>
-                    </div>
-                </article>
-            <?php endforeach; ?>
-        </section>
+        <div class="table-wrap">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Joueur</th>
+                        <th>Rôle</th>
+                        <th>Étape</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th class="col-action">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($parties as $partie): ?>
+                        <tr>
+                            <td class="col-player"><?= e($partie['joueur']) ?></td>
+                            <td><?= e($partie['role']) ?></td>
+                            <td class="col-stage"><?= e($partie['etape']) ?></td>
+                            <td class="col-score"><?= number_format((int) $partie['score'], 0, ',', ' ') ?></td>
+                            <td><?= e($partie['date']) ?></td>
+                            <td>
+                                <?php if ($partie['statut'] === 'en_cours'): ?>
+                                    <span class="history-status status-progress">En cours</span>
+                                <?php else: ?>
+                                    <span class="history-status status-ended">Terminée</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="col-action">
+                                <?php if ($partie['statut'] === 'en_cours'): ?>
+                                    <a href="index.php?p=partie&id=<?= (int) $partie['id'] ?>" class="history-resume">Reprendre</a>
+                                <?php else: ?>
+                                    <span class="history-none">—</span>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
     <?php endif; ?>
 </main>

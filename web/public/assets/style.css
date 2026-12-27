@@ -583,45 +583,50 @@ body {
     font-size: 14px;
 }
 
-.history-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 18px;
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
 }
 
-.history-card {
-    padding: 20px;
-    background: #131c31;
-    border: 1px solid #26324d;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+.history-table th {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: normal;
+    color: #94a3b8;
+    border-bottom: 1px solid #26324d;
 }
 
-.history-card:hover {
-    transform: translateY(-3px);
-    border-color: #36476d;
+.history-table td {
+    padding: 16px;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(38, 50, 77, 0.65);
 }
 
-.history-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
+.history-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
 }
 
-.history-player {
-    font-size: 18px;
+.history-table .col-player {
     font-weight: bold;
     color: #f1f5f9;
 }
 
-.history-role {
-    margin-top: 3px;
-    font-size: 13px;
-    color: #94a3b8;
+.history-table .col-stage {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #38bdf8;
+}
+
+.history-table .col-score {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: bold;
+    color: #e5b94c;
+}
+
+.history-table .col-action {
+    text-align: right;
+    white-space: nowrap;
 }
 
 .history-status {
@@ -640,56 +645,18 @@ body {
     color: #fca5a5;
 }
 
-.history-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    padding: 14px 10px;
-    background: #0b1120;
-    border-radius: 8px;
-    text-align: center;
-}
-
-.history-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.history-stat-label {
-    font-size: 12px;
-    color: #94a3b8;
-}
-
-.history-stat-value {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 16px;
-    font-weight: bold;
-}
-
 .value-gold { color: #e5b94c; }
 .value-cyan { color: #38bdf8; }
 
 .history-empty {
-    padding: 32px;
+    padding: 24px 0;
     text-align: center;
     font-size: 14px;
     color: #94a3b8;
-    background: #131c31;
-    border: 1px solid #26324d;
-    border-radius: 12px;
 }
 
-.history-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.history-date {
-    font-size: 13px;
-    color: #94a3b8;
+.history-none {
+    color: #64748b;
 }
 
 .history-resume {
