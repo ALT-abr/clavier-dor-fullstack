@@ -54,10 +54,7 @@ $roles = [
     <header class="setup-header">
         <div>
             <h1>Préparation de la Partie</h1>
-            <p class="setup-subtitle">Choisis ton nom de compétiteur, ton avatar et le rôle tactique qui t'accompagnera face aux Boss.</p>
         </div>
-
-        <a href="index.php?p=home" class="btn-back-qg">← Retour QG</a>
     </header>
 
     <form action="index.php?p=partie" method="POST" class="setup-grid">

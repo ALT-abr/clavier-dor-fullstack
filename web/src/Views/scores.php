@@ -17,8 +17,8 @@ $top3 = array_slice($scores, 0, 3);
 <main class="app-container scores-page">
     <header class="scores-header">
         <div>
-            <span class="scores-kicker">Classement général</span>
             <h1>Scores</h1>
+            <span class="scores-kicker">Classement général</span>
         </div>
 
         <a href="index.php?p=export-pdf" class="btn-export-pdf">

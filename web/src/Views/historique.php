@@ -38,9 +38,7 @@ $parties = [
 <main class="history-page">
     <header class="history-header">
         <div>
-            <span class="scores-kicker">Mes parties</span>
             <h1>Historique de mes Parties</h1>
-            <p class="history-subtitle">Suivi de toutes tes parties enregistrées, terminées ou abandonnées.</p>
         </div>
 
         <a href="index.php?p=nouvelle-partie" class="btn-primary btn-new-game">+ Nouvelle partie</a>
