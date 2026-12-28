@@ -1385,3 +1385,323 @@ body {
         order: initial;
     }
 }
+
+
+/* ================= ALERTES, FEEDBACK, BOSS & ÉCRANS FIN DE PARTIE ================= */
+.flash-wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto 20px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    border: 1px solid #26324d;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fecaca;
+}
+
+.alert-success {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+}
+
+.alert-info {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+}
+
+.role-card-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(38, 50, 77, 0.7);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #e5b94c;
+}
+
+.status-victory {
+    color: #34d399;
+}
+
+.profile-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* Bandeau d'étape et Boss dans jouer.php */
+.quiz-stage-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #10182b;
+    border: 1px solid #26324d;
+    border-radius: 10px;
+}
+
+.quiz-stage-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quiz-stage-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.quiz-stage-tag.is-boss {
+    color: #fca5a5;
+}
+
+.quiz-stage-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #f1f5f9;
+}
+
+.quiz-player-chip {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.boss-banner {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.16) 0%, #131c31 100%);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.boss-banner.boss-finale {
+    background: linear-gradient(180deg, rgba(229, 185, 76, 0.18) 0%, #131c31 100%);
+    border-color: rgba(229, 185, 76, 0.6);
+}
+
+.boss-banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.boss-label {
+    color: #fca5a5;
+}
+
+.boss-banner.boss-finale .boss-label {
+    color: #e5b94c;
+}
+
+.boss-hp-text {
+    color: #f1f5f9;
+}
+
+.boss-hp-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(11, 17, 32, 0.8);
+    overflow: hidden;
+}
+
+.boss-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.boss-banner.boss-finale .boss-hp-fill {
+    background: linear-gradient(90deg, #e5b94c, #f59e0b);
+}
+
+/* Réponse éliminée par le Joker 50/50 */
+.quiz-answer-btn.is-eliminated {
+    opacity: 0.32;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.quiz-answer-btn.is-eliminated:hover {
+    background: #131c31;
+    border-color: #26324d;
+    transform: none;
+}
+
+.quiz-role-bonus {
+    margin-left: 6px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Feedback bonne / mauvaise réponse */
+.quiz-feedback {
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid #26324d;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.feedback-success {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #d1fae5;
+}
+
+.feedback-error {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fecaca;
+}
+
+.quiz-feedback-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.feedback-bonus {
+    font-size: 12px;
+    color: #e5b94c;
+    margin-left: 6px;
+}
+
+.feedback-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(229, 185, 76, 0.2);
+    color: #e5b94c;
+}
+
+.quiz-feedback-correct {
+    font-size: 14px;
+    color: #f1f5f9;
+}
+
+.quiz-feedback-exp {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+/* Écrans Victoire (Clavier d'Or) / Défaite */
+.quiz-result-card {
+    padding: 36px 28px;
+    border-radius: 14px;
+    background: #131c31;
+    border: 1px solid #26324d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.result-victory {
+    background: linear-gradient(180deg, rgba(229, 185, 76, 0.18) 0%, #131c31 100%);
+    border-color: rgba(229, 185, 76, 0.65);
+}
+
+.result-defeat {
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, #131c31 100%);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+.result-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #e5b94c;
+}
+
+.result-defeat .result-tag {
+    color: #fca5a5;
+}
+
+.quiz-result-card h1 {
+    font-size: 26px;
+    color: #f1f5f9;
+}
+
+.result-lead {
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+.result-stats {
+    width: 100%;
+    max-width: 620px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 6px 0;
+}
+
+.result-stat {
+    padding: 16px;
+    border-radius: 10px;
+    background: #0b1120;
+    border: 1px solid #26324d;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.result-stat span {
+    font-size: 12px;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.result-stat strong {
+    font-size: 18px;
+    color: #f1f5f9;
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+@media (max-width: 720px) {
+    .result-stats {
+        grid-template-columns: 1fr;
+    }
+}

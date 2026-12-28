@@ -2,15 +2,24 @@
 
 declare(strict_types=1);
 
-// fuseau horaire par défaut pour éviter les erreurs de date/heure
+// Fuseau horaire par défaut pour éviter les erreurs de date/heure
 date_default_timezone_set('Europe/Paris');
 
-// définit les constantes pour les chemins et l'URL de l'API
+// Constantes globales pour les chemins et l'URL de l'API Node.js
 define('BASE_PATH', dirname(__DIR__));
 define('VIEWS_PATH', __DIR__ . '/Views');
-define('API_BASE_URL', 'http://127.0.0.1:8000/api');
+define('API_BASE_URL', getenv('API_BASE_URL') ?: 'http://127.0.0.1:8000/api');
 
-// démarre la session si elle n'est pas déjà démarrée
+// Autoloader simple pour les classes dans src/Models, src/Controllers et src/Services
+spl_autoload_register(static function (string $class): void {
+    $relative = str_replace('\\', DIRECTORY_SEPARATOR, ltrim($class, '\\')) . '.php';
+    $file = __DIR__ . DIRECTORY_SEPARATOR . $relative;
+    if (is_file($file)) {
+        require_once $file;
+    }
+});
+
+// Démarre la session de manière sécurisée si elle n'est pas déjà active
 if (session_status() === PHP_SESSION_NONE && PHP_SAPI !== 'cli') {
     $estHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (($_SERVER['SERVER_PORT'] ?? null) === '443');

@@ -4,20 +4,29 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/bootstrap.php';
 
-// récupère le paramètre de page et l'ID de l'élément à afficher
+use Controllers\AuthController;
+use Controllers\HomeController;
+use Controllers\PartieController;
+use Controllers\ProfilController;
+use Controllers\ScoreController;
+
 $page = $_GET['p'] ?? (isLoggedIn() ? 'home' : 'connexion');
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
 
 match ($page) {
-    'home'            => render('accueil'),
-    'connexion'       => render('auth/connexion', [], false),
-    'inscription'     => render('auth/inscription', [], false),
-    'nouvelle-partie' => render('partie/nouvelle'),
-    'partie'          => render('partie/jouer'),
-    'historique'      => render('historique'),
-    'scores'          => render('scores'),
-    'export-pdf'      => render('pdf-scores', [], false),
-    'profil'          => render('profil/index'),
-    'edit'            => render('profil/edit'),
-    default           => http_response_code(404),
+    'connexion'       => (new AuthController())->connexion(),
+    'inscription'     => (new AuthController())->inscription(),
+    'deconnexion'     => (new AuthController())->deconnexion(),
+    'home'            => (new HomeController())->index(),
+    'nouvelle-partie' => (new PartieController())->nouvelle(),
+    'partie'          => (new PartieController())->jouer($id),
+    'historique'      => (new PartieController())->historique(),
+    'scores'          => (new ScoreController())->index(),
+    'export-pdf'      => (new ScoreController())->exportPdf(),
+    'profil'          => (new ProfilController())->index(),
+    'edit'            => (new ProfilController())->edit(),
+    default           => (static function (): void {
+        http_response_code(404);
+        echo 'Page introuvable (404).';
+    })(),
 };

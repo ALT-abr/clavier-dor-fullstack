@@ -1,6 +1,8 @@
 <?php
 $title = "Préparation de la Partie — Clavier d'Or";
-$defaultName = $_SESSION['user']['pseudo'] ?? 'CyberDev';
+$defaultName = $defaultName ?? ($_SESSION['user']['pseudo'] ?? 'Joueur');
+$defaultAvatar = $defaultAvatar ?? ($_SESSION['user']['avatar'] ?? 'bolt');
+$roles = $roles ?? [];
 
 $avatars = [
     ['id' => 'bolt',   'label' => 'Éclair'],
@@ -10,37 +12,6 @@ $avatars = [
     ['id' => 'cpu',    'label' => 'Processeur'],
     ['id' => 'rocket', 'label' => 'Fusée'],
 ];
-
-$roles = [
-    [
-        'id' => 'cyber-architecte',
-        'nom' => 'Cyber-Architecte',
-        'sous_titre' => 'POO & MVC',
-        'description' => 'Spécialiste de la structure du code, des modèles objet et de l’architecture.',
-        'icone' => 'arch',
-    ],
-    [
-        'id' => 'speed-coder',
-        'nom' => 'Speed-Coder',
-        'sous_titre' => 'ALGORITHMIQUE',
-        'description' => 'Adepte de la logique rapide et de la résolution efficace des problèmes.',
-        'icone' => 'bolt',
-    ],
-    [
-        'id' => 'bug-hunter',
-        'nom' => 'Bug-Hunter',
-        'sous_titre' => 'DEBUG & SÉCURITÉ',
-        'description' => 'Expert dans la détection d’erreurs, de failles et de pièges de code.',
-        'icone' => 'shield',
-    ],
-    [
-        'id' => 'fullstack-master',
-        'nom' => 'Fullstack Master',
-        'sous_titre' => 'WEB & MOBILE',
-        'description' => 'Développeur polyvalent à l’aise sur le front, le back et les bases de données.',
-        'icone' => 'flame',
-    ],
-];
 ?>
 <main class="setup-page">
     <header class="setup-header">
@@ -49,7 +20,11 @@ $roles = [
         </div>
     </header>
 
-    <form action="index.php?p=partie" method="POST" class="setup-grid">
+    <?php if (!empty($error)): ?>
+        <div class="alert alert-error" role="alert"><?= e($error) ?></div>
+    <?php endif; ?>
+
+    <form action="index.php?p=nouvelle-partie" method="POST" class="setup-grid">
         <!-- Section 1 : Identité du joueur + bouton Lancer la partie -->
         <section class="setup-identity-card">
             <h2 class="setup-section-title">Identité du Joueur</h2>
@@ -62,6 +37,7 @@ $roles = [
                     name="player_name"
                     value="<?= e($defaultName) ?>"
                     placeholder="Ex : CyberDev"
+                    maxlength="60"
                     required
                 >
             </div>
@@ -69,9 +45,14 @@ $roles = [
             <div class="form-group">
                 <label>Badge Avatar</label>
                 <div class="avatar-picker">
-                    <?php foreach ($avatars as $i => $avatar): ?>
+                    <?php foreach ($avatars as $avatar): ?>
                         <label class="avatar-choice" title="<?= e($avatar['label']) ?>">
-                            <input type="radio" name="avatar" value="<?= e($avatar['id']) ?>" <?= $i === 0 ? 'checked' : '' ?>>
+                            <input
+                                type="radio"
+                                name="avatar"
+                                value="<?= e($avatar['id']) ?>"
+                                <?= $avatar['id'] === $defaultAvatar ? 'checked' : '' ?>
+                            >
                             <span class="avatar-icon" aria-hidden="true">
                                 <?php if ($avatar['id'] === 'bolt'): ?>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
@@ -92,7 +73,7 @@ $roles = [
                 </div>
             </div>
 
-            <button type="submit" class="btn-primary btn-launch">
+            <button type="submit" class="btn-primary btn-launch" <?= empty($roles) ? 'disabled' : '' ?>>
                 Lancer l'épreuve du Clavier d'Or
             </button>
         </section>
@@ -107,15 +88,15 @@ $roles = [
             <div class="setup-roles-grid">
                 <?php foreach ($roles as $i => $role): ?>
                     <label class="role-card">
-                        <input type="radio" name="role" value="<?= e($role['id']) ?>" <?= $i === 0 ? 'checked' : '' ?>>
+                        <input type="radio" name="role" value="<?= e($role['code'] ?? '') ?>" <?= $i === 0 ? 'checked' : '' ?>>
 
                         <div class="role-card-head">
                             <span class="role-card-icon" aria-hidden="true">
-                                <?php if ($role['icone'] === 'arch'): ?>
+                                <?php if (($role['icone'] ?? '') === 'arch'): ?>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6" /></svg>
-                                <?php elseif ($role['icone'] === 'bolt'): ?>
+                                <?php elseif (($role['icone'] ?? '') === 'bolt'): ?>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
-                                <?php elseif ($role['icone'] === 'shield'): ?>
+                                <?php elseif (($role['icone'] ?? '') === 'shield'): ?>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 3.5 9.2 8 10 4.5-.8 8-5 8-10V6l-8-4z" /></svg>
                                 <?php else: ?>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 4 5 6 5 11a5 5 0 1 1-10 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 0-7z" /></svg>
@@ -123,12 +104,17 @@ $roles = [
                             </span>
 
                             <div>
-                                <h3><?= e($role['nom']) ?></h3>
-                                <span class="role-card-sub"><?= e($role['sous_titre']) ?></span>
+                                <h3><?= e($role['nom'] ?? '') ?></h3>
+                                <span class="role-card-sub"><?= e($role['sous_titre'] ?? '') ?></span>
                             </div>
                         </div>
 
-                        <p class="role-card-desc"><?= e($role['description']) ?></p>
+                        <p class="role-card-desc"><?= e($role['description'] ?? '') ?></p>
+
+                        <div class="role-card-meta">
+                            <span><?= (int) ($role['pv_depart'] ?? 3) ?> PV</span>
+                            <span>+<?= (int) ($role['bonus_points_pct'] ?? 0) ?> % bonus</span>
+                        </div>
                     </label>
                 <?php endforeach; ?>
             </div>

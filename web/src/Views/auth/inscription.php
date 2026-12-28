@@ -11,8 +11,14 @@
         <section class="auth-form-section">
             <header class="auth-header">
                 <span class="brand-tag">Clavier d'Or</span>
-                <h1>Créez ton espace et gagne le throne.</h1>
+                <h1>Crée ton espace et gagne le trône.</h1>
             </header>
+
+            <?php if (!empty($error)): ?>
+                <div class="alert alert-error" role="alert">
+                    <?= e($error) ?>
+                </div>
+            <?php endif; ?>
 
             <form action="index.php?p=inscription" method="POST" class="auth-form">
                 <div class="form-group">
@@ -21,6 +27,7 @@
                         type="text"
                         id="pseudo"
                         name="pseudo"
+                        value="<?= e($pseudo ?? '') ?>"
                         placeholder="Votre pseudo"
                         autocomplete="username"
                         required
@@ -33,6 +40,7 @@
                         type="email"
                         id="email"
                         name="email"
+                        value="<?= e($email ?? '') ?>"
                         placeholder="joueur@exemple.com"
                         autocomplete="email"
                         required
@@ -45,8 +53,9 @@
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="••••••••"
+                        placeholder="Minimum 6 caractères"
                         autocomplete="new-password"
+                        minlength="6"
                         required
                     >
                 </div>
@@ -59,6 +68,7 @@
                         name="password_confirm"
                         placeholder="••••••••"
                         autocomplete="new-password"
+                        minlength="6"
                         required
                     >
                 </div>

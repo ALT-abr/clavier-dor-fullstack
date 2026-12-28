@@ -20,6 +20,18 @@
                 <h1>Connectez-vous pour reprendre la quête.</h1>
             </header>
 
+            <?php if (!empty($flash)): ?>
+                <div class="alert alert-<?= e($flash['type'] ?? 'info') ?>" role="alert">
+                    <?= e($flash['message'] ?? '') ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!empty($error)): ?>
+                <div class="alert alert-error" role="alert">
+                    <?= e($error) ?>
+                </div>
+            <?php endif; ?>
+
             <form action="index.php?p=connexion" method="POST" class="auth-form">
                 <div class="form-group">
                     <label for="email">Adresse e-mail</label>
@@ -27,6 +39,7 @@
                         type="email"
                         id="email"
                         name="email"
+                        value="<?= e($email ?? '') ?>"
                         placeholder="joueur@exemple.com"
                         autocomplete="email"
                         required

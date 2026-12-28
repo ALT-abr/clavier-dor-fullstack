@@ -1,5 +1,6 @@
 <?php
 $currentPage = $_GET['p'] ?? 'home';
+$flash = getFlash();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -23,9 +24,15 @@ $currentPage = $_GET['p'] ?? 'home';
     </header>
 
     <div class="page-content">
+        <?php if (!empty($flash)): ?>
+            <div class="flash-wrap">
+                <div class="alert alert-<?= e($flash['type'] ?? 'info') ?>" role="alert">
+                    <?= e($flash['message'] ?? '') ?>
+                </div>
+            </div>
+        <?php endif; ?>
+
         <?= $content ?>
     </div>
-
-    <script src="assets/scripte.js" defer></script>
 </body>
 </html>

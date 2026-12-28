@@ -1,7 +1,8 @@
 <?php
 $title = "Modifier le profil — Clavier d'Or";
-$pseudo = $_SESSION['user']['pseudo'] ?? 'Nom du joueur';
-$email = $_SESSION['user']['email'] ?? 'joueur@exemple.com';
+$user = $user ?? ($_SESSION['user'] ?? []);
+$pseudo = (string) ($user['pseudo'] ?? '');
+$email = (string) ($user['email'] ?? '');
 ?>
 <main class="profile-container">
     <header class="profile-edit-header">
@@ -9,6 +10,10 @@ $email = $_SESSION['user']['email'] ?? 'joueur@exemple.com';
         <span class="brand-tag">Clavier d'Or</span>
         <h1>Modifier le profil</h1>
     </header>
+
+    <?php if (!empty($error)): ?>
+        <div class="alert alert-error" role="alert"><?= e($error) ?></div>
+    <?php endif; ?>
 
     <form action="index.php?p=edit" method="POST" class="auth-form">
         <div class="form-group">
@@ -41,7 +46,7 @@ $email = $_SESSION['user']['email'] ?? 'joueur@exemple.com';
                 type="password"
                 id="current_password"
                 name="current_password"
-                placeholder="Laisser vide pour ne pas changer"
+                placeholder="Requis uniquement si vous changez de mot de passe"
                 autocomplete="current-password"
             >
         </div>
@@ -54,6 +59,7 @@ $email = $_SESSION['user']['email'] ?? 'joueur@exemple.com';
                 name="new_password"
                 placeholder="••••••••"
                 autocomplete="new-password"
+                minlength="6"
             >
         </div>
 
@@ -65,6 +71,7 @@ $email = $_SESSION['user']['email'] ?? 'joueur@exemple.com';
                 name="confirm_password"
                 placeholder="••••••••"
                 autocomplete="new-password"
+                minlength="6"
             >
         </div>
 
