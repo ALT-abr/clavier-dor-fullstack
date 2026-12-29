@@ -2,17 +2,40 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { api, setSession } from '@/services/api';
 import { COLORS, ui } from '@/theme';
+import type { User } from '@/types';
 
 export default function ConnexionScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function seConnecter() {
+    setError('');
+    setLoading(true);
+    try {
+      const res = await api.post<{ token: string; user: User }>('/auth/login', {
+        email: email.trim(),
+        password,
+      });
+      setSession(res.token, res.user);
+      router.replace('/(tabs)/accueil');
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView style={ui.screen}>
       <View style={styles.center}>
         <Text style={[ui.brand, styles.brandBig]}>Clavier d'Or</Text>
         <Text style={[ui.title, styles.titleBig]}>Connexion</Text>
+
+        {!!error && <Text style={ui.error}>{error}</Text>}
 
         <View style={styles.form}>
           <View>
@@ -40,8 +63,8 @@ export default function ConnexionScreen() {
             />
           </View>
 
-          <Pressable style={ui.btnPrimary} onPress={() => router.replace('/(tabs)/accueil')}>
-            <Text style={ui.btnPrimaryText}>Se connecter</Text>
+          <Pressable style={ui.btnPrimary} disabled={loading} onPress={seConnecter}>
+            <Text style={ui.btnPrimaryText}>{loading ? '...' : 'Se connecter'}</Text>
           </Pressable>
         </View>
 
@@ -56,28 +79,9 @@ export default function ConnexionScreen() {
 }
 
 const styles = StyleSheet.create({
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 24,
-    gap: 14,
-  },
-  brandBig: {
-    textAlign: 'center',
-    fontSize: 12,
-  },
-  titleBig: {
-    textAlign: 'center',
-    fontSize: 35,
-  },
-  form: {
-    gap: 14,
-    marginTop: 8,
-  },
-  footer: {
-    color: COLORS.muted,
-    textAlign: 'center',
-    marginTop: 8,
-    fontSize: 14,
-  },
+  center: { flex: 1, justifyContent: 'center', padding: 24, gap: 14 },
+  brandBig: { textAlign: 'center', fontSize: 15 },
+  titleBig: { textAlign: 'center', fontSize: 28 },
+  form: { gap: 14, marginTop: 8 },
+  footer: { color: COLORS.muted, textAlign: 'center', marginTop: 8, fontSize: 14 },
 });

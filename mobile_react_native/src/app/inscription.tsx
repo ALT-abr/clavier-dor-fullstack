@@ -2,19 +2,48 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { api, setSession } from '@/services/api';
 import { COLORS, ui } from '@/theme';
+import type { User } from '@/types';
 
 export default function InscriptionScreen() {
   const [pseudo, setPseudo] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function sInscrire() {
+    setError('');
+    if (password !== confirm) {
+      setError('Les mots de passe ne correspondent pas.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await api.post<{ token: string; user: User }>('/auth/register', {
+        pseudo: pseudo.trim(),
+        email: email.trim(),
+        password,
+      });
+      setSession(res.token, res.user);
+      router.replace('/(tabs)/accueil');
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <SafeAreaView style={ui.screen}>
       <View style={styles.center}>
         <Text style={[ui.brand, styles.brandBig, { color: COLORS.cyan }]}>Clavier d'Or</Text>
         <Text style={[ui.title, styles.titleBig]}>Inscription</Text>
+
+        {!!error && <Text style={ui.error}>{error}</Text>}
 
         <View style={styles.form}>
           <View>
@@ -67,9 +96,10 @@ export default function InscriptionScreen() {
 
           <Pressable
             style={[ui.btnPrimary, { backgroundColor: COLORS.cyan }]}
-            onPress={() => router.replace('/(tabs)/accueil')}
+            disabled={loading}
+            onPress={sInscrire}
           >
-            <Text style={ui.btnPrimaryText}>S'inscrire</Text>
+            <Text style={ui.btnPrimaryText}>{loading ? '...' : "S'inscrire"}</Text>
           </Pressable>
         </View>
 
@@ -84,28 +114,9 @@ export default function InscriptionScreen() {
 }
 
 const styles = StyleSheet.create({
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 24,
-    gap: 12,
-  },
-  brandBig: {
-    textAlign: 'center',
-    fontSize: 12,
-  },
-  titleBig: {
-    textAlign: 'center',
-    fontSize: 35,
-  },
-  form: {
-    gap: 12,
-    marginTop: 6,
-  },
-  footer: {
-    color: COLORS.muted,
-    textAlign: 'center',
-    marginTop: 8,
-    fontSize: 14,
-  },
+  center: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
+  brandBig: { textAlign: 'center', fontSize: 15 },
+  titleBig: { textAlign: 'center', fontSize: 28 },
+  form: { gap: 12, marginTop: 6 },
+  footer: { color: COLORS.muted, textAlign: 'center', marginTop: 8, fontSize: 14 },
 });

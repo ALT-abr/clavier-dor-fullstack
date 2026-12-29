@@ -6,6 +6,7 @@ type ReponseCardProps = {
   texte: string;
   selected?: boolean;
   eliminee?: boolean;
+  disabled?: boolean;
   onPress: () => void;
 };
 
@@ -14,18 +15,20 @@ export function ReponseCard({
   texte,
   selected = false,
   eliminee = false,
+  disabled = false,
   onPress,
 }: ReponseCardProps) {
+  const isDisabled = eliminee || disabled;
   return (
     <Pressable
-      disabled={eliminee}
+      disabled={isDisabled}
       onPress={onPress}
       style={({ pressed }) => [
         ui.card,
         styles.card,
         selected && styles.selected,
         eliminee && styles.disabled,
-        pressed && !eliminee && styles.pressed,
+        pressed && !isDisabled && styles.pressed,
       ]}
     >
       <Text style={styles.num}>{numero}</Text>

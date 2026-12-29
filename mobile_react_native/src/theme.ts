@@ -83,4 +83,15 @@ export const ui = StyleSheet.create({
     color: COLORS.gold,
     fontWeight: '600',
   },
+  error: {
+    color: COLORS.red,
+    fontSize: 13,
+    textAlign: 'center',
+  },
+  empty: {
+    color: COLORS.muted,
+    fontSize: 14,
+    textAlign: 'center',
+    marginTop: 12,
+  },
 });
