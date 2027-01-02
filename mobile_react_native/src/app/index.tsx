@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { api, setSession } from '@/services/api';
@@ -31,55 +40,65 @@ export default function ConnexionScreen() {
 
   return (
     <SafeAreaView style={ui.screen}>
-      <View style={styles.center}>
-        <Text style={[ui.brand, styles.brandBig]}>Clavier d'Or</Text>
-        <Text style={[ui.title, styles.titleBig]}>Connexion</Text>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView
+          contentContainerStyle={styles.center}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={[ui.brand, styles.brandBig]}>Clavier d'Or</Text>
+          <Text style={[ui.title, styles.titleBig]}>Connexion</Text>
 
-        {!!error && <Text style={ui.error}>{error}</Text>}
+          {!!error && <Text style={ui.error}>{error}</Text>}
 
-        <View style={styles.form}>
-          <View>
-            <Text style={ui.label}>E-mail</Text>
-            <TextInput
-              style={ui.input}
-              value={email}
-              onChangeText={setEmail}
-              placeholder="joueur@exemple.com"
-              placeholderTextColor={COLORS.muted}
-              keyboardType="email-address"
-              autoCapitalize="none"
-            />
+          <View style={styles.form}>
+            <View>
+              <Text style={ui.label}>E-mail</Text>
+              <TextInput
+                style={ui.input}
+                value={email}
+                onChangeText={setEmail}
+                placeholder="joueur@exemple.com"
+                placeholderTextColor={COLORS.muted}
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
+            </View>
+
+            <View>
+              <Text style={ui.label}>Mot de passe</Text>
+              <TextInput
+                style={ui.input}
+                value={password}
+                onChangeText={setPassword}
+                placeholder="••••••••"
+                placeholderTextColor={COLORS.muted}
+                secureTextEntry
+              />
+            </View>
+
+            <Pressable style={ui.btnPrimary} disabled={loading} onPress={seConnecter}>
+              <Text style={ui.btnPrimaryText}>{loading ? '...' : 'Se connecter'}</Text>
+            </Pressable>
           </View>
 
-          <View>
-            <Text style={ui.label}>Mot de passe</Text>
-            <TextInput
-              style={ui.input}
-              value={password}
-              onChangeText={setPassword}
-              placeholder="••••••••"
-              placeholderTextColor={COLORS.muted}
-              secureTextEntry
-            />
-          </View>
-
-          <Pressable style={ui.btnPrimary} disabled={loading} onPress={seConnecter}>
-            <Text style={ui.btnPrimaryText}>{loading ? '...' : 'Se connecter'}</Text>
+          <Pressable onPress={() => router.push('/inscription')}>
+            <Text style={styles.footer}>
+              Pas de compte ? <Text style={[ui.link, { color: COLORS.cyan }]}>S'inscrire</Text>
+            </Text>
           </Pressable>
-        </View>
-
-        <Pressable onPress={() => router.push('/inscription')}>
-          <Text style={styles.footer}>
-            Pas de compte ? <Text style={[ui.link, { color: COLORS.cyan }]}>S'inscrire</Text>
-          </Text>
-        </Pressable>
-      </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, justifyContent: 'center', padding: 24, gap: 14 },
+  flex: { flex: 1 },
+  center: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 14 },
   brandBig: { textAlign: 'center', fontSize: 15 },
   titleBig: { textAlign: 'center', fontSize: 28 },
   form: { gap: 14, marginTop: 8 },
