@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# Application Mobile — Clavier d'Or (V3)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application mobile cross-platform développée avec **React Native / Expo Router (TypeScript)** et connectée à l'API REST Node.js (`backend_api/`).
 
-## Get started
+## Architecture
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+mobile_react_native/
+└── src/
+    ├── app/
+    │   ├── _layout.tsx             # Navigation racine (Stack)
+    │   ├── index.tsx               # Écran de connexion
+    │   ├── inscription.tsx         # Écran d'inscription
+    │   ├── nouvelle-partie.tsx     # Choix du nom du joueur et du rôle
+    │   ├── jouer.tsx               # Épreuve quiz, combat de Boss, Joker 50/50 et sauvegarde
+    │   └── (tabs)/
+    │       ├── _layout.tsx         # Barre d'onglets (Accueil, Scores, Historique, Profil)
+    │       ├── accueil.tsx         # Tableau de bord, stats et parcours en 5 étapes
+    │       ├── scores.tsx          # Podium Top 3 et classement général
+    │       ├── historique.tsx      # Historique et reprise des parties en cours
+    │       └── profil.tsx          # Informations du joueur et déconnexion
+    ├── components/                 # BossBar, EtapeCard, PartieCard, ReponseCard, ResultatPartie, RoleCard
+    ├── services/
+    │   └── api.ts                  # Client HTTP vers l'API REST (détection auto de l'IP Expo)
+    ├── theme.ts                    # Palette de couleurs et styles partagés
+    └── types.ts                    # Types TypeScript (User, Partie, Etape, Role, Score, Feedback)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Lancement en local
 
-### Other setup steps
+1. Assurez-vous que **MariaDB** et **`backend_api`** tournent sur le port `8000` (`http://127.0.0.1:8000/api/health`).
+2. Installez les dépendances puis démarrez Expo depuis `mobile_react_native/` :
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```powershell
+cd mobile_react_native
+npm install
+npx expo start
+```
 
-## Learn more
+3. Choisissez votre cible :
+   - **Téléphone physique (Expo Go)** : connectez le téléphone au **même Wi-Fi** que votre PC et scannez le QR code *(autorisez le port `8000` dans le pare-feu Windows si besoin)*.
+   - **Navigateur Web** : appuyez sur `w` (ou `npx expo start --web`).
+   - **Émulateur Android** : appuyez sur `a` (ou `npx expo start --android`).
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+> Compte de démonstration : `cyberdev@clavierdor.fr` / `password`

@@ -53,7 +53,7 @@ clavier_dor_v3/
 - **Scores & Export :** Conservation, affichage des scores et **export PDF** avec une mise en page claire.
 
 ### 📱 Application Mobile (React Native)
-- **Connexion à l'API :** Communication complète avec le backend dédié (`api/`).
+- **Connexion à l'API :** Communication complète avec le backend dédié (`backend_api/`).
 - **Authentification :** Inscription et connexion.
 - **Gestion des parties & du joueur :** Création, reprise, sauvegarde, historique et gestion du nom du joueur.
 - **Système de jeu complet :** Quiz, progression par étapes jusqu'au Clavier d'Or, affrontement des boss, gestion des rôles et du joker.
@@ -76,8 +76,9 @@ clavier_dor_v3/
 
 ### Prérequis
 - **Git**
-- **MariaDB** (ou XAMPP)
-- **Node.js** (pour React Native)
+- **MariaDB** (ou XAMPP / Laragon)
+- **PHP 8+** (pour le site Web MVC)
+- **Node.js** (pour l'API REST et React Native)
 - **Expo Go** ou émulateur Android/iOS
 
 ### 1. Cloner le dépôt
@@ -111,7 +112,7 @@ npm install
 npx expo start
 ```
 
-> 💡 Consultez le `README.md` spécifique présent dans chaque sous-dossier (`backend_api/`, `web/`, `data/`) pour les détails de configuration. Compte de démonstration : `cyberdev@clavierdor.fr` / `password`.
+> 💡 Consultez le `README.md` spécifique présent dans chaque sous-dossier (`backend_api/`, `web/`, `mobile_react_native/`, `data/`) pour les détails de configuration. Compte de démonstration : `cyberdev@clavierdor.fr` / `password`.
 
 ---
 
