@@ -30,11 +30,11 @@ Ce projet est réalisé dans le cadre du Projet Expérientiel Individuel (Niveau
 Ce projet est organisé en **monorepo** regroupant les trois briques principales :
 
 ```text
-clavier-dor/
-├── api/            # API REST (authentification, logique métier, scores, parties)
-├── web/            # Site Web en architecture MVC
-├── mobile/         # Application Mobile Cross-Platform (React Native)
-├── docs/           # Maquettes, MCD/MLD et scripts SQL
+clavier_dor_v3/
+├── backend_api/         # API REST Node.js + Express (auth JWT, logique métier, scores, parties)
+├── web/                 # Site Web PHP 8+ en architecture MVC + export PDF natif
+├── mobile_react_native/ # Application Mobile Cross-Platform (React Native / Expo Router)
+├── data/                # Schéma MariaDB (schema.sql), jeu de données (seed.sql) et MLD
 └── README.md
 ```
 
@@ -65,10 +65,10 @@ clavier-dor/
 
 | Module | Technologies |
 | :--- | :--- |
-| **Mobile (`mobile/`)** | React Native |
-| **Base de données** | MariaDB |
-| **API (`api/`)** | *(À compléter : ex. Node.js / Express ou PHP)* |
-| **Web (`web/`)** | *(À compléter : ex. PHP MVC, HTML5/CSS3, JS)* |
+| **API (`backend_api/`)** | Node.js, Express, JWT, bcryptjs, mysql2 |
+| **Web (`web/`)** | PHP 8+ (MVC), HTML5/CSS3, Export PDF natif |
+| **Mobile (`mobile_react_native/`)** | React Native, Expo Router, TypeScript |
+| **Base de données (`data/`)** | MariaDB / MySQL |
 
 ---
 
@@ -87,30 +87,31 @@ cd clavier-dor
 ```
 
 ### 2. Configurer la base de données (MariaDB)
-1. Créez une base de données `clavier_dor` dans MariaDB.
-2. Importez le schéma et le jeu de données situés dans `docs/` (ou `api/`).
-3. Configurez vos identifiants de connexion dans le fichier `.env`.
+1. Démarrez MariaDB / MySQL (XAMPP, Laragon ou service local).
+2. Importez `data/schema.sql` puis `data/seed.sql` (via phpMyAdmin ou CLI).
+3. Vérifiez vos identifiants de connexion dans `backend_api/.env` (modèle : `backend_api/.env.example`).
 
 ### 3. Lancer l'API
 ```bash
-cd api
-# Commandes d'installation et de démarrage
+cd backend_api
+npm install
+npm run dev
 ```
 
 ### 4. Lancer le site Web
 ```bash
 cd web
-# Commandes ou instructions de lancement
+php -S 127.0.0.1:8080 -t public
 ```
 
 ### 5. Lancer l'application Mobile (React Native)
 ```bash
-cd mobile
+cd mobile_react_native
 npm install
 npx expo start
 ```
 
-> 💡 Consultez le `README.md` spécifique présent dans chaque sous-dossier (`api/`, `web/`, `mobile/`) pour les détails de configuration.
+> 💡 Consultez le `README.md` spécifique présent dans chaque sous-dossier (`backend_api/`, `web/`, `data/`) pour les détails de configuration. Compte de démonstration : `cyberdev@clavierdor.fr` / `password`.
 
 ---
 

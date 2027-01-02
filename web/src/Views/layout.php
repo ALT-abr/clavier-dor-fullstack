@@ -19,7 +19,7 @@ $flash = getFlash();
             <a href="index.php?p=nouvelle-partie" class="<?= $currentPage === 'nouvelle-partie' ? 'active' : '' ?>">Nouvelle Partie</a>
             <a href="index.php?p=scores" class="<?= $currentPage === 'scores' ? 'active' : '' ?>">Scores</a>
             <a href="index.php?p=historique" class="<?= $currentPage === 'historique' ? 'active' : '' ?>">Historique</a>
-            <a href="index.php?p=profil" class="<?= in_array($currentPage, ['profil', 'edit'], true) ? 'active' : '' ?>">Profil</a>
+            <a href="index.php?p=profil" class="<?= $currentPage === 'profil' ? 'active' : '' ?>">Profil</a>
         </nav>
     </header>
 

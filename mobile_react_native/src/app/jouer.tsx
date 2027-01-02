@@ -92,7 +92,9 @@ export default function JouerScreen() {
         {feedback && (
           <View style={[styles.feedback, { borderColor: feedback.est_correcte ? COLORS.green : COLORS.red }]}>
             <Text style={{ color: feedback.est_correcte ? COLORS.green : COLORS.red, fontWeight: '700' }}>
-              {feedback.est_correcte ? `+${feedback.points_gagnes} pts` : 'Mauvaise réponse (-1 PV)'}
+              {feedback.est_correcte
+                ? `+${feedback.points_gagnes} pts${feedback.bonus_role_applique ? ` (Bonus rôle +${feedback.bonus_pct}%)` : ''}`
+                : 'Mauvaise réponse (-1 PV)'}
               {feedback.boss_vaincu ? ' • Boss vaincu !' : feedback.etape_terminee ? ' • Étape validée !' : ''}
             </Text>
             {!feedback.est_correcte && feedback.bonne_reponse_texte && (

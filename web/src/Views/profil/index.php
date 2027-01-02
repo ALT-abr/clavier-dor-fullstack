@@ -41,8 +41,7 @@ $email = (string) ($user['email'] ?? 'joueur@exemple.com');
     </section>
 
     <section class="profile-actions">
-        <a href="index.php?p=edit" class="btn-primary btn-link">Modifier le profil</a>
-        <a href="index.php?p=export-pdf" target="_blank" class="btn-secondary btn-link">Exporter les scores (PDF)</a>
+        <a href="index.php?p=export-pdf" target="_blank" class="btn-primary btn-link">Exporter les scores (PDF)</a>
     </section>
 
     <form action="index.php?p=deconnexion" method="POST" class="profile-logout">

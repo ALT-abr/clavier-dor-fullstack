@@ -26,11 +26,6 @@ class ApiClient
         return $this->request('POST', $endpoint, $payload, $token);
     }
 
-    public function put(string $endpoint, array $payload = [], ?string $token = null): array
-    {
-        return $this->request('PUT', $endpoint, $payload, $token);
-    }
-
     private function request(string $method, string $endpoint, ?array $payload, ?string $token): array
     {
         $url = $this->baseUrl . '/' . ltrim($endpoint, '/');

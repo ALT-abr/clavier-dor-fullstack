@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from 'expo-router';
-import { api } from '@/services/api';
+import { router, useFocusEffect } from 'expo-router';
+import { api, getToken } from '@/services/api';
 import { COLORS, ui } from '@/theme';
 import type { ScoreItem } from '@/types';
 
@@ -12,6 +12,11 @@ export default function ScoresScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      if (!getToken()) {
+        router.replace('/');
+        return;
+      }
+
       api
         .get<{ scores: ScoreItem[] }>('/scores?limit=50')
         .then((res) => {

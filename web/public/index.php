@@ -24,7 +24,6 @@ match ($page) {
     'scores'          => (new ScoreController())->index(),
     'export-pdf'      => (new ScoreController())->exportPdf(),
     'profil'          => (new ProfilController())->index(),
-    'edit'            => (new ProfilController())->edit(),
     default           => (static function (): void {
         http_response_code(404);
         echo 'Page introuvable (404).';

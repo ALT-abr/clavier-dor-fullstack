@@ -5,8 +5,8 @@ API REST centrale connectant la base MariaDB `clavier_dor` au **Site Web PHP MVC
 ## Installation et lancement
 
 1. Importer la base de données dans MariaDB :
-   - `data/01_schema.sql`
-   - `data/02_seed.sql`
+   - `data/schema.sql`
+   - `data/seed.sql`
 2. Vérifier la configuration dans `backend_api/.env` (copié depuis `.env.example`).
 3. Installer les dépendances et démarrer le serveur :
 
@@ -26,7 +26,6 @@ L'API écoute par défaut sur **`http://127.0.0.1:8000/api`** (et sur votre IP l
 | `POST` | `/api/auth/register` | Non | Inscription (`pseudo`, `email`, `password`) -> `{ token, user }` |
 | `POST` | `/api/auth/login` | Non | Connexion (`email`, `password`) -> `{ token, user }` |
 | `GET` | `/api/me` | JWT | Profil connecté + statistiques (`parties_jouees`, `claviers_dor`, `meilleur_score`) |
-| `PUT` | `/api/me` | JWT | Modification du profil et/ou du mot de passe |
 | `GET` | `/api/etapes` | Non | Liste des 5 étapes du parcours |
 | `GET` | `/api/roles` | Non | Liste des 4 rôles (bonus, PV départ, joker) |
 | `GET` | `/api/parties` | JWT | Historique des parties de l'utilisateur |

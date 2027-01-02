@@ -72,6 +72,8 @@ export type QuizFeedback = {
   bonne_reponse_texte: string | null;
   explication: string;
   points_gagnes: number;
+  bonus_role_applique: boolean;
+  bonus_pct: number;
   etape_terminee: boolean;
   boss_vaincu: boolean;
 };

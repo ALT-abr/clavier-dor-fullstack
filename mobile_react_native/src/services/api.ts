@@ -41,7 +41,7 @@ export function formatDateShort(date?: string | null): string {
 }
 
 // Fonction centrale d'appel à l'API REST
-async function call<T>(method: 'GET' | 'POST' | 'PUT', path: string, body?: unknown): Promise<T> {
+async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -64,5 +64,4 @@ async function call<T>(method: 'GET' | 'POST' | 'PUT', path: string, body?: unkn
 export const api = {
   get: <T>(path: string) => call<T>('GET', path),
   post: <T>(path: string, body?: unknown) => call<T>('POST', path, body),
-  put: <T>(path: string, body?: unknown) => call<T>('PUT', path, body),
 };

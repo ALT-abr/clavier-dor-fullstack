@@ -28,7 +28,7 @@ class PdfScoreGenerator
             }
         }
 
-        $dateExport = date('d/m/Y a H:i');
+        $dateExport = date('d/m/Y à H:i');
         $pagesStreams = [];
 
         // Découpe en pages : 22 lignes sur la 1re page (avec en-tête + résumé), 28 sur les suivantes
@@ -57,7 +57,7 @@ class PdfScoreGenerator
             $stream .= self::text("CLAVIER D'OR", self::MARGIN_X, self::PAGE_HEIGHT - 38, 'F2', 11, 0.898, 0.725, 0.298);
             $stream .= self::text('Classement officiel des scores', self::MARGIN_X, self::PAGE_HEIGHT - 64, 'F2', 20, 0.945, 0.961, 0.976);
             $stream .= self::text(
-                'Exporte le ' . $dateExport . ' par ' . $exportedBy,
+                'Exporté le ' . $dateExport . ' par ' . $exportedBy,
                 self::MARGIN_X,
                 self::PAGE_HEIGHT - 84,
                 'F1',
@@ -76,9 +76,9 @@ class PdfScoreGenerator
                 $boxY = $cursorY - $boxH;
 
                 $kpis = [
-                    ['PARTIES CLASSEES', (string) $totalParties, 0.220, 0.741, 0.973],
+                    ['PARTIES CLASSÉES', (string) $totalParties, 0.220, 0.741, 0.973],
                     ['MEILLEUR SCORE', number_format($meilleurScore, 0, ',', ' ') . ' pts', 0.898, 0.725, 0.298],
-                    ["CLAVIERS D'OR GAGNES", (string) $totalClaviers, 0.204, 0.827, 0.600],
+                    ["CLAVIERS D'OR GAGNÉS", (string) $totalClaviers, 0.204, 0.827, 0.600],
                 ];
 
                 foreach ($kpis as $i => [$label, $val, $r, $g, $b]) {
@@ -112,8 +112,8 @@ class PdfScoreGenerator
 
             $stream .= self::text('RANG', $cols['rang'], $headerY + 9, 'F2', 8.5, 0.898, 0.725, 0.298);
             $stream .= self::text('JOUEUR', $cols['joueur'], $headerY + 9, 'F2', 8.5, 0.945, 0.961, 0.976);
-            $stream .= self::text('ROLE', $cols['role'], $headerY + 9, 'F2', 8.5, 0.945, 0.961, 0.976);
-            $stream .= self::text('ETAPE ATTEINTE', $cols['etape'], $headerY + 9, 'F2', 8.5, 0.945, 0.961, 0.976);
+            $stream .= self::text('RÔLE', $cols['role'], $headerY + 9, 'F2', 8.5, 0.945, 0.961, 0.976);
+            $stream .= self::text('ÉTAPE ATTEINTE', $cols['etape'], $headerY + 9, 'F2', 8.5, 0.945, 0.961, 0.976);
             $stream .= self::text('DATE', $cols['date'], $headerY + 9, 'F2', 8.5, 0.945, 0.961, 0.976);
             $stream .= self::text('SCORE', $cols['score'], $headerY + 9, 'F2', 8.5, 0.898, 0.725, 0.298);
 
@@ -122,7 +122,7 @@ class PdfScoreGenerator
             if (empty($rows)) {
                 $rowY -= 32;
                 $stream .= self::text(
-                    'Aucun score enregistre pour le moment.',
+                    'Aucun score enregistré pour le moment.',
                     self::MARGIN_X + 12,
                     $rowY + 10,
                     'F1',

@@ -37,9 +37,4 @@ class AuthModel
     {
         return $this->api->get('/me');
     }
-
-    public function updateProfil(array $payload): array
-    {
-        return $this->api->put('/me', $payload);
-    }
 }
